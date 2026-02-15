@@ -1,0 +1,40 @@
+services:
+    mysql:
+        image: mysql:8.0
+        container_name: bask_health_mysql
+        restart: unless-stopped
+        ports:
+            - '${DB_PORT:-3306}:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+            MYSQL_DATABASE: ${DB_NAME:-bask_health}
+            MYSQL_USER: ${DB_USER:-bask}
+            MYSQL_PASSWORD: ${DB_PASSWORD:-bask_password}
+        volumes:
+            - mysql_data:/var/lib/mysql
+        healthcheck:
+            test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+
+    mysql_test:
+        image: mysql:8.0
+        container_name: bask_health_mysql_test
+        ports:
+            - '3307:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_DATABASE: bask_health_test
+            MYSQL_USER: bask
+            MYSQL_PASSWORD: bask_password
+        tmpfs:
+            - /var/lib/mysql
+        healthcheck:
+            test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+            interval: 5s
+            timeout: 3s
+            retries: 10
+
+volumes:
+    mysql_data:
