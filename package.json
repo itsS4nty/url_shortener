@@ -14,9 +14,9 @@
         "test:integration": "jest --testPathPattern='tests/integration' --detectOpenHandles",
         "db:up": "docker-compose up -d",
         "db:down": "docker-compose down",
-        "db:migrate": "npx db-migrate up",
-        "db:migrate:down": "npx db-migrate down",
-        "db:migrate:create": "npx db-migrate create"
+        "db:migrate": "db-migrate up",
+        "db:migrate:down": "db-migrate down",
+        "db:migrate:create": "db-migrate create"
     },
     "keywords": [],
     "author": "",
