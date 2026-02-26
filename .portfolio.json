@@ -1,0 +1,44 @@
+{
+  "overview": "Backend API for a URL shortener built as a take-home for Bask Health. Koa + TypeScript + MySQL, fully Dockerized with db-migrate for schema management. Handles shortening, 302 redirects, per-click analytics tracking, and IP-based rate limiting. Includes a full integration test suite that spins up its own MySQL container so dev data is never touched.",
+  "metrics": [
+    "2 REST endpoints (shorten + redirect)",
+    "Per-click analytics (IP, UA, referer, timestamp)",
+    "In-memory fixed-window rate limiter",
+    "10 req/min per IP, configurable",
+    "7-char base64url short codes via crypto.randomBytes",
+    "Collision retry loop (up to 5 attempts)",
+    "Connection pool (10 connections, MySQL)",
+    "Zod v4 request validation with field-level errors",
+    "Dedicated test MySQL container on port 3307",
+    "Automatic migration run in test setup",
+    "Correlation ID per request (UUID v4)",
+    "DB connection per request, auto-released"
+  ],
+  "additionalTechStack": ["Koa", "MySQL", "Zod", "db-migrate", "Docker", "Jest", "Supertest"],
+  "challenges": [
+    "Fire-and-forget analytics without blocking the redirect response",
+    "Handling transaction rollback safely when the connection is already gone",
+    "Making code generation collision-safe with a retry loop",
+    "Isolating test DB from dev DB with a separate Docker container on tmpfs",
+    "Building a generic request handler that validates params, body, or both depending on the route",
+    "Wiring Zod v4 schema catalog so validation is centralized but type-safe per route",
+    "Self-cleaning rate limiter entries with timer.unref() to avoid hanging the process",
+    "Ensuring DB connections always release even when the handler throws"
+  ],
+  "features": [
+    "URL shortening: POST /shorten accepts a URL, generates a unique 7-char code, persists it to MySQL, and returns the short link",
+    "Redirect with analytics: GET /:code does a 302 to the original URL while logging IP, user-agent, and referer asynchronously",
+    "Rate limiting: in-memory fixed-window limiter scoped per IP, returns X-RateLimit-Limit, X-RateLimit-Remaining, and Retry-After headers",
+    "Request validation: Zod v4 schemas for both body and params, with structured error responses including field-level details",
+    "Error handling: custom AppError hierarchy (ValidationError, NotFoundError, InternalError) with consistent JSON responses",
+    "DB migrations: db-migrate with up/down SQL scripts for urls and url_analytics tables, indexed on url_id and created_at",
+    "Integration tests: full request lifecycle tests for shortening, redirect, 404s, validation errors, and rate limit behavior",
+    "Test isolation: dedicated MySQL container on tmpfs, auto-started by Jest global setup, tables truncated between tests"
+  ],
+  "architecture": {
+    "system": "Koa + TypeScript + MySQL + Docker Compose",
+    "details": "The server is a Koa app with a layered architecture: routes define endpoints, a generic manageRequest middleware handles validation and DB connection lifecycle, controllers orchestrate the response, services contain business logic, and repositories run raw SQL against mysql2 pooled connections. Each request gets a correlation ID and its own DB connection from the pool, released in a finally block. The rate limiter is a standalone in-memory class with self-cleaning Map entries. Analytics tracking runs in a detached async closure so the redirect fires immediately. Zod v4 schemas are registered in a catalog and resolved by key at validation time. Docker Compose manages both dev and test MySQL instances, with the test container using tmpfs for speed. Jest global setup starts the test container, waits for MySQL readiness, and runs migrations before any test file executes."
+  },
+  "source": "",
+  "live": ""
+}
