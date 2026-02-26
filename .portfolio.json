@@ -39,6 +39,6 @@
     "system": "Koa + TypeScript + MySQL + Docker Compose",
     "details": "The server is a Koa app with a layered architecture: routes define endpoints, a generic manageRequest middleware handles validation and DB connection lifecycle, controllers orchestrate the response, services contain business logic, and repositories run raw SQL against mysql2 pooled connections. Each request gets a correlation ID and its own DB connection from the pool, released in a finally block. The rate limiter is a standalone in-memory class with self-cleaning Map entries. Analytics tracking runs in a detached async closure so the redirect fires immediately. Zod v4 schemas are registered in a catalog and resolved by key at validation time. Docker Compose manages both dev and test MySQL instances, with the test container using tmpfs for speed. Jest global setup starts the test container, waits for MySQL readiness, and runs migrations before any test file executes."
   },
-  "source": "",
+  "source": "https://github.com/itsS4nty/url_shortener",
   "live": ""
 }
