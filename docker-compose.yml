@@ -1,15 +1,15 @@
 services:
     mysql:
         image: mysql:8.0
-        container_name: bask_health_mysql
+        container_name: url_shorter_mysql
         restart: unless-stopped
         ports:
             - '${DB_PORT:-3306}:3306'
         environment:
             MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
-            MYSQL_DATABASE: ${DB_NAME:-bask_health}
-            MYSQL_USER: ${DB_USER:-bask}
-            MYSQL_PASSWORD: ${DB_PASSWORD:-bask_password}
+            MYSQL_DATABASE: ${DB_NAME:-url_shorter}
+            MYSQL_USER: ${DB_USER:-url}
+            MYSQL_PASSWORD: ${DB_PASSWORD:-url_password}
         volumes:
             - mysql_data:/var/lib/mysql
         healthcheck:
@@ -20,14 +20,14 @@ services:
 
     mysql_test:
         image: mysql:8.0
-        container_name: bask_health_mysql_test
+        container_name: url_shorter_mysql_test
         ports:
             - '3307:3306'
         environment:
             MYSQL_ROOT_PASSWORD: root
-            MYSQL_DATABASE: bask_health_test
-            MYSQL_USER: bask
-            MYSQL_PASSWORD: bask_password
+            MYSQL_DATABASE: url_shorter_test
+            MYSQL_USER: url
+            MYSQL_PASSWORD: url_password
         tmpfs:
             - /var/lib/mysql
         healthcheck:

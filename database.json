@@ -3,18 +3,18 @@
         "driver": "mysql",
         "host": "localhost",
         "port": 3306,
-        "database": "bask_health",
-        "user": "bask",
-        "password": "bask_password",
+        "database": "url_shorter",
+        "user": "url",
+        "password": "url_password",
         "multipleStatements": true
     },
     "test": {
         "driver": "mysql",
         "host": "localhost",
         "port": 3307,
-        "database": "bask_health_test",
-        "user": "bask",
-        "password": "bask_password",
+        "database": "url_shorter_test",
+        "user": "url",
+        "password": "url_password",
         "multipleStatements": true
     },
     "prod": {
